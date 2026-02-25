@@ -15,7 +15,7 @@ The creature comes in four different variants. They are found in the mod's asset
 Regardless of the file chosen, the png will always be in a 1:2 ratio, (usually at a resolution of 512 x 1024).
 
 ## Entity
-The creature entity appears as a billboard, (no pitch, only yaw.) The creature will be 3 blocks in height, so scaled 1 + 1/3 it's default item model height, which is a 1 x 2 block or 16 x 32 pixel model. 
+The creature entity appears as a billboard, (no pitch, only yaw.) (Utilizing an Item Display Entity) The creature will be 3 blocks in height, so scaled 1 + 1/3 it's default item model height, which is a 1 x 2 block or 16 x 32 pixel model. 
 
 # Behavior
 ## Spawning
@@ -176,6 +176,9 @@ All functions of the creature system will be configurable through the Deeper Dar
 | | - projectile_rejection_chance [1.0]
 | | - projectile_rejection_delay [4 ticks]
 | | - despawn_delay [12000]
+| | - enable_debug_logging (Extensive debug logging for the creature)
+| | - enable_debug_glow (Makes all creatures have the "glowing" effect)
+| | - enable_debug_path (Spawns particles along the path traced route(s))
 | - clear (Removes all creatures in the world)
 | - list (Lists all creatures and their behaviors)
 |   [Creature UUID]
@@ -183,6 +186,9 @@ All functions of the creature system will be configurable through the Deeper Dar
 | - summon (X, Y, Z)
 | - spawn [PlayerName] [Optional Max Distance Override]
 ```
+
+# Additional Notes
+- Creatures disregard spectator players.
 
 # To Be Organized
 - [x] Player gets blindness when it disappears or when they get closer to it and they also get weakness.
