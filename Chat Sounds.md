@@ -24,7 +24,7 @@ chatSounds:
         joinMessageSound: entity.ender_dragon.hurt
         pitch: 2.0
         pitchDeviance: 0.1
-    The_Throngler:
+    The_Throngler1:
         sendMessageSound: entity.snake.ambient
         deathMessageSound: entity.snake.death
         joinMessageSound: entity.snake.tongue
