@@ -1,0 +1,57 @@
+# Item Magnet
+## Basic Explanation
+The item magnet comes in five different variants. Copper, iron, gold, diamond and netherite. 
+
+## Crafting
+The netherite variant is made using an upgrade template using the smithing table, but all of the other magnets are crafted using the following crafting recipe:
+```
+MRM
+QRQ
+QQQ
+```
+Where:
+`Q` is Quartz
+`R` is Redstone
+`M` is the Material (copper, iron, gold, or diamond).
+
+## Item Use
+When Holding the Item in the Mainhand or Offhand, items within a certain radius will be gradually pulled to the player. This pull from holding is called `passive_strength`. The radius and passive strength varies based on the material that the magnet was made out of. When the user is holding the magnet, and passive strength is inflicted on items within the radius, it will more strongly affect items that are closer than items that are far away, in an exponential curve toward the player's location.
+
+### `activation`
+When the user right clicks while holding the magnet, all blocks within a certain radius will immediately and strongly be pulled to the player, regardless of the type. Only items within the specified radius will be pulled though. This intense pulling will last for `1.5` seconds, or 30 ticks. When `activation` is in effect, the item will have a cooldown (similar to the cooldown shown when throwing an ender pearl).
+
+## Configuration Defaults 
+The configuration defaults are customizable through the deeperdark.yaml file.
+```yaml
+item_magnet:
+    copper:
+        radius: 10
+        passive_strength: 0.25
+    iron:
+        radius: 25
+        passive_strength: 0.5
+    gold:
+        radius: 35
+        passive_strength: 0.625
+    diamond:
+        radius: 50
+        passive_strength: 0.75
+    netherite:
+        radius: 85
+        passive_strength: 1.0
+```
+
+## Enchantability
+Item magnets can be enchanted with Mending and Unbreaking enchants.
+
+## Durability
+When the item right click functionality is used, the item's durability will decrease by one. The durability of the magnets depends on the unbreaking level present on the magnet, and the material the magnet is made out of. Durability is ranked as follows:
+```
+copper_item_magnet: 30
+iron_item_magnet: 67
+gold_item_magnet: 15
+diamond_item_magnet: 127
+netherite_item_magnet: 284
+```
+## Sounds
+During the `activate` sequence, the sound event `deeperdark:item.magnet.activate` is called at a random pitch from 0.8-1.2.
