@@ -49,9 +49,19 @@ When the item right click functionality is used, the item's durability will decr
 ```
 copper_item_magnet: 30
 iron_item_magnet: 67
-gold_item_magnet: 15
+golden_item_magnet: 15
 diamond_item_magnet: 127
 netherite_item_magnet: 284
 ```
 ## Sounds
 During the `activate` sequence, the sound event `deeperdark:item.magnet.activate` is called at a random pitch from 0.8-1.2.
+
+## Special Cases
+### Item Frame/Shelf Behavior
+When the item magnet is placed in an item frame or onto a shelf, it will behave the same as if it is being held by the player, in that items within it's radius will be passively pulled toward the magnet.
+
+### Dropped Item
+If the magnet is dropped, then the item will attract other items to itself passively, just as if it was being held by the player.
+
+## Filepaths
+Models, items, and textures can be found in their default paths under their corresponding names.
