@@ -1,18 +1,25 @@
 # Item Magnet
 ## Basic Explanation
-The item magnet comes in five different variants. Copper, iron, gold, diamond and netherite. 
+The item magnet comes in five different variants and is used to attract dropped items to itself.
 
 ## Crafting
-The netherite variant is made using an upgrade template using the smithing table, but all of the other magnets are crafted using the following crafting recipe:
-```
-MRM
-QRQ
-QQQ
-```
+Magnets can be made using quartz, redstone, and two of the following:
+- Copper
+- Iron
+- Gold
+- Diamond
+
+![MRM, 
+QRQ, 
+QQQ 
 Where:
 `Q` is Quartz
 `R` is Redstone
-`M` is the Material (copper, iron, gold, or diamond).
+`M` is the Material (copper, iron, gold, or diamond).](./recipes/item_magnet.gif)
+
+Item Magnets can also be upgraded using a Smithing Table:
+
+![An image displaying a diamond item magnet being upgraded using a smithing table](./recipes/netherite_item_magnet.png)
 
 ## Item Use
 When Holding the Item in the Mainhand or Offhand, items within a certain radius will be gradually pulled to the player. This pull from holding is called `passive_strength`. The radius and passive strength varies based on the material that the magnet was made out of. When the user is holding the magnet, and passive strength is inflicted on items within the radius, it will more strongly affect items that are closer than items that are far away, in an exponential curve toward the player's location.

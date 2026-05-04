@@ -1,17 +1,15 @@
 {
-    "type": "minecraft:crafting_shaped",
-    "category": "equipment",
-    "key": {
-        "M": "minecraft:diamond",
-        "R": "minecraft:redstone",
-        "Q": "minecraft:quartz"
+    "type": "minecraft:smithing_transform",
+    "template": {
+        "item": "minecraft:netherite_upgrade_smithing_template"
     },
-    "pattern": [
-        "MRM",
-        "QRQ",
-        "QQQ"
-    ],
+    "base": {
+        "item": "deeperdark:diamond_item_magnet"
+    },
+    "addition": {
+        "item": "minecraft:netherite_ingot"
+    },
     "result": {
-        "id": "deeperdark:diamond_item_magnet"
+        "id": "deeperdark:netherite_item_magnet"
     }
 }
