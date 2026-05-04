@@ -22,10 +22,10 @@ Item Magnets can also be upgraded using a Smithing Table:
 ![An image displaying a diamond item magnet being upgraded using a smithing table](./recipes/netherite_item_magnet.png)
 
 ## Item Use
-When Holding the Item in the Mainhand or Offhand, items within a certain radius will be gradually pulled to the player. This pull from holding is called `passive_strength`. The radius and passive strength varies based on the material that the magnet was made out of. When the user is holding the magnet, and passive strength is inflicted on items within the radius, it will more strongly affect items that are closer than items that are far away, in an exponential curve toward the player's location.
+When Holding the Item in the Mainhand or Offhand, items within a certain radius (`radius`) will be gradually pulled to the player. This pull from holding is called `passive_strength`. The radius and passive strength varies based on the material that the magnet was made out of. When the user is holding the magnet, and passive strength is inflicted on items within the radius, it will more strongly affect items that are closer than items that are far away, in an exponential curve toward the player's location.
 
 ### `activation`
-When the user right clicks while holding the magnet, all blocks within a certain radius will immediately and strongly be pulled to the player, regardless of the type. Only items within the specified radius will be pulled though. This intense pulling will last for `1.5` seconds, or 30 ticks. When `activation` is in effect, the item will have a cooldown (similar to the cooldown shown when throwing an ender pearl).
+When the user right clicks while holding the magnet, all blocks within a certain radius (`radius`) will *immediately* and strongly be pulled to the player, regardless of the type of magnet. Only items within the specified `radius` will be pulled though. This intense pulling will last for `1.5` seconds, or `30` ticks. When `activation` is in effect, the item will have a cooldown (similar to the cooldown shown when throwing an ender pearl).
 
 ## Configuration Defaults 
 The configuration defaults are customizable through the deeperdark.yaml file.
