@@ -100,9 +100,9 @@ If the player puts a pumpkin of any type into a trinket slot, then Endermen will
 # Durability Passthrough
 Although the collar itself cannot be damaged, it still reflects the damage of items within the collar. It by checking the durability of items within the collar. If there is an item within the collar that has the capacity to be damaged, then it will account for the damage of that item, mix the results with other durabilities present within the collar, and then present it as a durability bar on the collar itself. Should the damaged items be removed from the trinket, then the collar's durability bar will adjust accordingly. A formula for how the durability bar is displayed on the collar can be seen below. 
 
-$
+```math
 D = \frac{\displaystyle\sum_{i=1}^{n} d_i}{\displaystyle\sum_{i=1}^{n} m_i}
-$
+```
 
 Where:
 - `n` = number of durability receiving items in the container
