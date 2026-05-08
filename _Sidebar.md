@@ -1,28 +1,28 @@
-[Home Page](home.md)
+[Home Page](Home)
 
 **Entities**
-[The Creature](the-creature.md)
+[The Creature](The-Creature)
 
 **Items**
-[Collars](collars.md)
-[Item Magnet](item-magnet.md)
-[Potions](potions.md)
+[Collars](Collars)
+[Item Magnet](Item-Magnet)
+[Potions](Potions)
 
 **Blocks**
 [Boxes](boxes.md)
-[Compact Blocks](compact-blocks.md)
-[Glass Doors](glass-doors.md)
-[Golden Cauldron](golden-cauldron.md)
-[Vault](vault.md)
+[Compact Blocks](Compact-Blocks)
+[Glass Doors](Glass-Doors)
+[Golden Cauldron](Golden-Cauldron)
+[Vault](Vauld)
 
 **Dimensions**
-[The Slip](the-slip.md)
+[The Slip](The-Slip)
 
 **World Mechanics**
-[Moss Growth](moss-growth.md)
-[World Border](world-border.md)
+[Moss Growth](Moss-Growth)
+[World Border](World-Border)
 
 **Server & Client Features**
-[Auto-Updater](auto-updater.md)
-[Chat Sounds](chat-sounds.md)
-[Miscellaneous Features](miscellaneous-features.md)
+[Auto-Updater](Auto-Updater)
+[Chat Sounds](Chat-Sounds)
+[Miscellaneous Features](Miscellaneous-Features)
