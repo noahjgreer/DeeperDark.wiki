@@ -7,7 +7,7 @@ A collar can be crafted using three leather in a horizontal line in a crafting t
 # GUI
 ## Inventory
 Players will have a new inventory slot which only allows for the placement of the collar. It is positioned on the opposite side of the helmet slot, two slots above the shield slot. Like other equipment slots, the collar slot will have a sprite overlay when empty. 
-> The sprite overlay used for the slot can be found in `assets/minecraft/textures/gui/container/sprite/collar.png`
+> The sprite overlay used for the slot can be found in `assets/minecraft/textures/gui/sprites/container/slot/collar.png`
 Collar items are the only thing capable of being placed into the collar slot.
 
 ### Item Behavior
