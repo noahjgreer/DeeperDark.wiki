@@ -24,5 +24,5 @@
 
 **Server & Client Features**<br>
 [Auto-Updater](Auto-Updater)<br>
-[Chat Sounds](Chat-Sounds)<br>
+[Player Sounds](Player-Sounds)<br>
 [Miscellaneous Features](Miscellaneous-Features)
