@@ -4,18 +4,20 @@ The creature is an entity that appears only within caves by default. The creatur
 ## Filetypes
 The creature comes in four different variants. They are found in the mod's assets under these filenames:
 
-1. `assets\minecraft\textures\entity\creature0.png`
+1. `assets\deeperdark\textures\entity\creature0.png`
 
-2. `assets\minecraft\textures\entity\creature1.png`
+2. `assets\deeperdark\textures\entity\creature1.png`
 
-3. `assets\minecraft\textures\entity\creature2.png`
+3. `assets\deeperdark\textures\entity\creature2.png`
 
-4. `assets\minecraft\textures\entity\creature3.png`
+4. `assets\deeperdark\textures\entity\creature3.png`
 
 Regardless of the file chosen, the png will always be in a 1:2 ratio, (usually at a resolution of 512 x 1024).
 
 ## Entity
-The creature entity appears as a billboard, (no pitch, only yaw.) (Utilizing an Item Display Entity) The creature will be 3 blocks in height, so scaled 1 + 1/3 it's default item model height, which is a 1 x 2 block or 16 x 32 pixel model. 
+The creature is a custom entity type registered as `deeperdark:creature`. It is rendered client-side as a yaw-only billboard: no pitch tilt, only horizontal rotation that tracks the camera. The billboard is `1.5` blocks wide and `3` blocks tall.
+
+Billboarding and per-frame jitter are handled entirely on the client in `CreatureEntityRenderer`. The server computes a jitter intensity value and syncs it to clients via `SynchedEntityData`; the renderer then applies a random `(±jitter, 0, ±jitter)` translation each frame. This means jitter appears smooth and frame-rate-accurate without any position spam from the server.
 
 # Behavior
 ## Spawning
