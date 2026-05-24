@@ -37,39 +37,39 @@ playerSounds:
 - The `pitchDeviance` randomness is recalculated independently each time a sound fires.
 
 ## Client Configuration
-Players control their own listening preferences with `/ddclient player_sounds`.
+Players control their own listening preferences with `/dd player_sounds`.
 
 ### Toggle sounds on/off
 ```
-/ddclient player_sounds false
-/ddclient player_sounds true
+/dd player_sounds false
+/dd player_sounds true
 ```
 Adds or removes the player from an exclusion list stored in the config. Excluded players do not receive any Player Sounds packets.
 
 ### Set personal volume
 ```
-/ddclient player_sounds volume <0.0–1.0>
+/dd player_sounds volume <0.0–1.0>
 ```
 Default volume is `0.80`.
 
 ### Set your own sounds (self)
 ```
-/ddclient player_sounds send <sound_id>
-/ddclient player_sounds death <sound_id>
-/ddclient player_sounds join <sound_id>
-/ddclient player_sounds hurt <sound_id>
-/ddclient player_sounds pitch <0.01–4.0>
-/ddclient player_sounds pitchdeviance <0.0–2.0>
+/dd player_sounds send <sound_id>
+/dd player_sounds death <sound_id>
+/dd player_sounds join <sound_id>
+/dd player_sounds hurt <sound_id>
+/dd player_sounds pitch <0.01–4.0>
+/dd player_sounds pitchdeviance <0.0–2.0>
 ```
 
 ### Set another player's sounds (operators only)
 ```
-/ddclient player_sounds set <player> send <sound_id>
-/ddclient player_sounds set <player> death <sound_id>
-/ddclient player_sounds set <player> join <sound_id>
-/ddclient player_sounds set <player> hurt <sound_id>
-/ddclient player_sounds set <player> pitch <0.01–4.0>
-/ddclient player_sounds set <player> pitchdeviance <0.0–2.0>
+/dd player_sounds set <player> send <sound_id>
+/dd player_sounds set <player> death <sound_id>
+/dd player_sounds set <player> join <sound_id>
+/dd player_sounds set <player> hurt <sound_id>
+/dd player_sounds set <player> pitch <0.01–4.0>
+/dd player_sounds set <player> pitchdeviance <0.0–2.0>
 ```
 
 Sound IDs support vanilla shorthand (`entity.cat.ambient`), explicit namespaces (`minecraft:entity.cat.ambient`), and mod sounds (`deeperdark:entity.snake.ambient`).

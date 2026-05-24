@@ -38,6 +38,18 @@ All world border settings are found in `deeperdark.yaml`:
 | `allowEntitySpawning` | `false` | When `false`, mobs outside the border are pushed back |
 | `pushSurvivalModeOnly` | `true` | When `true`, the border only pushes Survival mode players |
 
+# Commands
+Border commands are under `/dd border` and require operator permission.
+
+| Command | Description |
+|---|---|
+| `/dd border origin <x> <z>` | Set the center of the border |
+| `/dd border radius <radius>` | Set the safe zone radius in blocks |
+| `/dd border force <multiplier>` | Set the pushback force multiplier |
+| `/dd border info` | Print current border configuration |
+| `/dd border config allow_entity_spawning [bool]` | Toggle mob pushback outside the border |
+| `/dd border config push_survival_only [bool]` | Toggle whether only survival players are pushed |
+
 # Notes
 - This system does not replace the vanilla world border. Both can be active simultaneously.
 - The border is **circular**, not square.

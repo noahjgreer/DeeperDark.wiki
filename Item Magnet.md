@@ -70,5 +70,8 @@ When the item magnet is placed in an item frame or onto a shelf, it will behave 
 ### Dropped Item
 If the magnet is dropped, then the item will attract other items to itself passively, just as if it was being held by the player.
 
+### Experience Orbs
+Experience orbs are drawn to the item magnet at 1.5 times the velocity of items, and have an effective radius of 1.5 times the radius specified in the config file for the magnet. They are also affected by the `activate` sequence.
+
 ## Filepaths
 Models, items, and textures can be found in their default paths under their corresponding names.

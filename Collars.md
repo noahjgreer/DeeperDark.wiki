@@ -8,13 +8,13 @@ The Collarbench is the block used to modify a crafted collar. Using the Collarbe
 ## GUI
 When the player interacts with the Collarbench, the corresponding screen will open up allowing the user to make changes to their collar. They are able to put collars into the `collar_input` slot. From there, the GUI will update depending on the type of collar they have. The number of accessible slots is dependant on the amount of trinkets that tier of collar can hold. (See [Collar Tiers](#collar-tiers) for more information.) When the collar type has been disciphered, an additional visual overlay will go over the primary gui background. This overlay is dependant on the type of collar:
 
-| Collar Type | Overlay Path                                                                      |
-| ----------- | --------------------------------------------------------------------------------- |
-| Leather     | `/assets/deeperdark/textures/gui/container/collarbench/slots_leather.png`         |
-| Copper      | `/assets/deeperdark/textures/gui/container/collarbench/slots_copper.png`          |
-| Iron        | `/assets/deeperdark/textures/gui/container/collarbench/slots_iron.png`            |
-| Diamond     | `/assets/deeperdark/textures/gui/container/collarbench/slots_diamond.png`         |
-| Netherite   | `/assets/deeperdark/textures/gui/container/collarbench/slots_netherite.png`       |
+| Collar Type | Overlay Path                                                                |
+| ----------- | --------------------------------------------------------------------------- |
+| Leather     | `/assets/deeperdark/textures/gui/container/collarbench/slots_leather.png`   |
+| Copper      | `/assets/deeperdark/textures/gui/container/collarbench/slots_copper.png`    |
+| Iron        | `/assets/deeperdark/textures/gui/container/collarbench/slots_iron.png`      |
+| Diamond     | `/assets/deeperdark/textures/gui/container/collarbench/slots_diamond.png`   |
+| Netherite   | `/assets/deeperdark/textures/gui/container/collarbench/slots_netherite.png` |
 
 > Note: These overlays are loaded as direct textures (same as the background) and must live in `textures/gui/container/`, not `textures/gui/sprites/`. The sprites directory is reserved for GUI atlas sprites and cannot be blitted directly.
 
@@ -67,14 +67,14 @@ When a player alters the inner contents of the collar through use of a Collarben
 
 ## Technical Details
 ### Translation Keys
-| Definition      | Key                                              | Default Value          |
-| --------------- | ------------------------------------------------ | ---------------------- |
-| Block Name      | `block.deeperdark.collarbench`                   | `Collarbench`          |
-| Container Title | `block.deeperdark.collarbench`                   | `Collarbench`          |
-| Experience Cost | `container.deeperdark.collarbench.cost`          | `Cost: %s`             |
-| Fire Fuel Tip   | `item.deeperdark.collar.fuel.fire`               | `Fire Fuel: %s / %s`   |
-| Water Fuel Tip  | `item.deeperdark.collar.fuel.water`              | `Water Fuel: %s / %s`  |
-| Sound subtitle  | `subtitles.deeperdark.block.collarbench.use`     | `Collar receives work` |
+| Definition      | Key                                          | Default Value          |
+| --------------- | -------------------------------------------- | ---------------------- |
+| Block Name      | `block.deeperdark.collarbench`               | `Collarbench`          |
+| Container Title | `block.deeperdark.collarbench`               | `Collarbench`          |
+| Experience Cost | `container.deeperdark.collarbench.cost`      | `Cost: %s`             |
+| Fire Fuel Tip   | `item.deeperdark.collar.fuel.fire`           | `Fire Fuel: %s / %s`   |
+| Water Fuel Tip  | `item.deeperdark.collar.fuel.water`          | `Water Fuel: %s / %s`  |
+| Sound subtitle  | `subtitles.deeperdark.block.collarbench.use` | `Collar receives work` |
 
 ### GUI Positions
 > Important: All X and Y positions indicate the top left of an element unless otherwise indicated. 
@@ -164,7 +164,9 @@ Below is a table of the durabilities for each fuel corresponding to the collar t
 
 ## GUI
 ### Inventory
-Players will have a new inventory slot which only allows for the placement of the collar. It is positioned on the opposite side of the helmet slot, two slots above the shield slot. Like other equipment slots, the collar slot will have a sprite overlay when empty. 
+Players will have a new inventory slot which only allows for the placement of the collar. It is positioned on the opposite side of the helmet slot, two slots above the shield slot. (x: 77, y: 8) Like other equipment slots, the collar slot will have a sprite overlay when empty.
+> A note for the creative inventory: The collar slot in the creative inventory is positioned at (x: 127, y: 20) and also has the same sprite overlay as the survival inventory collar slot.
+
 > The sprite overlay used for the slot can be found in `assets/minecraft/textures/gui/sprites/container/slot/collar.png`
 
 Collar items are the only thing capable of being placed into the collar slot. A collar can be equipped by right-clicking it in the player's hand — it will snap directly into the collar slot if the slot is empty, matching the behaviour of vanilla armor items.
