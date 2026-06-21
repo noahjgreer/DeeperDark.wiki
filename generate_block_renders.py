@@ -545,15 +545,32 @@ for _display, _block, _ns in BLOCKS:
 
 _ITALIC_RE      = re.compile(r"^\*([^*].+?[^*])\*$")
 _BOLD_ITALIC_RE = re.compile(r"^\*\*\*(.+?)\*\*\*$")
+_MD_IMG_RE      = re.compile(r"^!\[([^\]]*)\]\([^)]*\)$")
+_HTML_IMG_RE    = re.compile(r'^<img\b[^>]*\balt="([^"]*)"[^>]*>$')
+
+# Width of each block icon in the rendered wiki table (px).
+# GitHub wiki tables compress cells, so explicit sizing is required.
+TABLE_IMG_WIDTH = 96
 
 
 def _image_link(display: str, ns: str, block: str) -> str:
     rel = f"generated-assets/block-renders/{ns}-{block}.png"
-    return f"![{display}]({rel})"
+    return f'<img src="{rel}" alt="{display}" width="{TABLE_IMG_WIDTH}">'
+
+
+def _strip_image_markup(text: str) -> str:
+    """Extract the display name from existing markdown or HTML image markup."""
+    m = _MD_IMG_RE.match(text)
+    if m:
+        return m.group(1)
+    m = _HTML_IMG_RE.match(text)
+    if m:
+        return m.group(1)
+    return text
 
 
 def transform_cell(raw: str) -> str:
-    if not raw or raw.startswith("!["):
+    if not raw:
         return raw
 
     wrapper = ""
@@ -567,6 +584,9 @@ def transform_cell(raw: str) -> str:
         if m:
             wrapper = "*"
             text = m.group(1)
+
+    # Strip any pre-existing image markup to recover the bare display name
+    text = _strip_image_markup(text)
 
     entry = DISPLAY_MAP.get(text)
     if entry is None:
