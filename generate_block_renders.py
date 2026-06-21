@@ -570,6 +570,7 @@ BLOCKS: list[tuple[str, str, str]] = [
     ("Stone Brick Pillar",                 "stone_brick_pillar",                 "deeperdark"),
     ("Deepslate Brick Pillar",             "deepslate_brick_pillar",             "deeperdark"),
     ("Sandstone Pillar",                   "sandstone_pillar",                   "deeperdark"),
+    ("Red Sandstone Pillar",               "red_sandstone_pillar",               "deeperdark"),
     # ── DeeperDark parity blocks ─────────────────────────────────────────────
     ("Stone Wall",                         "stone_wall",                         "deeperdark"),
     ("Quartz Wall",                        "quartz_wall",                        "deeperdark"),
