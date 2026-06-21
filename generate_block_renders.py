@@ -238,6 +238,17 @@ def _resolve_tex_ref(ref: str, tex_dict: dict) -> "str | None":
     return ref or None
 
 
+def _default_uv(face: str, x1, y1, z1, x2, y2, z2) -> list:
+    """Minecraft's auto-UV when a face's 'uv' field is absent."""
+    if face == "up":     return [x1, z1, x2, z2]
+    if face == "down":   return [x1, 16 - z2, x2, 16 - z1]
+    if face == "north":  return [16 - x2, 16 - y2, 16 - x1, 16 - y1]
+    if face == "south":  return [x1, 16 - y2, x2, 16 - y1]
+    if face == "east":   return [16 - z2, 16 - y2, 16 - z1, 16 - y1]
+    if face == "west":   return [z1, 16 - y2, z2, 16 - y1]
+    return [0, 0, 16, 16]
+
+
 def _paste_face(canvas: Image.Image, tex: Image.Image,
                 uv: list, corners: list, brightness: float) -> None:
     """
@@ -279,7 +290,7 @@ def _render_element(canvas: Image.Image, element: dict,
             return None, None
         tex_id = _resolve_tex_ref(fd.get("texture", ""), tex_dict)
         tex = load_texture(tex_id) if tex_id else None
-        uv = fd.get("uv") or [0, 0, 16, 16]
+        uv = fd["uv"] if "uv" in fd else _default_uv(face_name, x1, y1, z1, x2, y2, z2)
         return tex, uv
 
     # SOUTH face (z = z2, maps to left side of render)
@@ -313,12 +324,40 @@ def _render_element(canvas: Image.Image, element: dict,
         ], TOP_SHADE)
 
 
+def _rotate_elements_y_cw(elements: list) -> list:
+    """Rotate elements 90° CW around the Y axis (centre x=8, z=8).
+    Coordinate transform: new_x = z, new_z = 16-x.
+    Face remapping (CW): south←west, east←south, north←east, west←north.
+    Used to show stairs with the step facing the viewer in our SE-above view.
+    """
+    face_src = {
+        "south": "west", "east": "south",
+        "north": "east", "west": "north",
+        "up": "up", "down": "down",
+    }
+    result = []
+    for el in elements:
+        x1, y1, z1 = el["from"]
+        x2, y2, z2 = el["to"]
+        old_faces = el.get("faces", {})
+        result.append({
+            "from":  [z1, y1, 16 - x2],
+            "to":    [z2, y2, 16 - x1],
+            "faces": {nf: old_faces[sf]
+                      for nf, sf in face_src.items() if sf in old_faces},
+        })
+    return result
+
+
 def render_block(block_name: str,
                  namespace: str = "minecraft") -> "Image.Image | None":
     """Produce a SIZE_W × SIZE_H isometric block render, or None on failure."""
     elements = get_elements(block_name, namespace)
     if not elements:
         return None
+
+    if "_stairs" in block_name:
+        elements = _rotate_elements_y_cw(elements)
 
     tex_dict = resolve_textures(block_name, namespace)
     if not tex_dict:
@@ -546,7 +585,7 @@ for _display, _block, _ns in BLOCKS:
 _ITALIC_RE      = re.compile(r"^\*([^*].+?[^*])\*$")
 _BOLD_ITALIC_RE = re.compile(r"^\*\*\*(.+?)\*\*\*$")
 _MD_IMG_RE      = re.compile(r"^!\[([^\]]*)\]\([^)]*\)$")
-_HTML_IMG_RE    = re.compile(r'^<img\b[^>]*\balt="([^"]*)"[^>]*>$')
+_HTML_IMG_RE    = re.compile(r'^<img\b[^>]*\balt="([^"]*)"')
 
 # Width of each block icon in the rendered wiki table (px).
 # GitHub wiki tables compress cells, so explicit sizing is required.
@@ -613,22 +652,11 @@ def rewrite_markdown(path: Path) -> None:
         new_cells = cells[:2]
 
         if first_table_row:
-            # Column-header row: image on top + text label below.
-            # The image forces every column to be at least TABLE_IMG_WIDTH px
-            # wide, so GitHub's max-width CSS can't compress data-row images
-            # below that size and all icons render at a consistent scale.
+            # Column-header row: plain text only.
             for cell in cells[2:]:
                 stripped = cell.strip()
                 name = _strip_image_markup(stripped) if stripped else ""
-                entry = DISPLAY_MAP.get(name) if name else None
-                if entry:
-                    ns, block, _ = entry
-                    rel = f"generated-assets/block-renders/{ns}-{block}.png"
-                    content = (f'<img src="{rel}" alt="{name}"'
-                               f' width="{TABLE_IMG_WIDTH}"><br>{name}')
-                    new_cells.append(f" {content} ")
-                else:
-                    new_cells.append(f" {name} " if name else cell)
+                new_cells.append(f" {name} " if name else cell)
             first_table_row = False
         else:
             # Data rows: replace with image links
