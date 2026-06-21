@@ -568,6 +568,7 @@ BLOCKS: list[tuple[str, str, str]] = [
     ("Cracked Deepslate Tiles",            "cracked_deepslate_tiles",            "minecraft"),
     # ── DeeperDark additions ─────────────────────────────────────────────────
     ("Chiseled Stone",                     "chiseled_stone",                     "deeperdark"),
+    ("Stone Pillar",                       "stone_pillar",                       "deeperdark"),
     ("Stone Brick Pillar",                 "stone_brick_pillar",                 "deeperdark"),
     ("Deepslate Brick Pillar",             "deepslate_brick_pillar",             "deeperdark"),
     ("Sandstone Pillar",                   "sandstone_pillar",                   "deeperdark"),
@@ -606,6 +607,7 @@ for _display, _block, _ns in BLOCKS:
 # existing row/column but the cell has no content yet.
 CELL_MAP: dict[tuple[str, str], str] = {
     ("**Base Chiseled**", "Stone"):      "Chiseled Stone",
+    ("**Base Pillar**",  "Stone"):       "Stone Pillar",
     ("**Base Wall**",   "Stone"):        "Stone Wall",
     ("**Base Wall**",   "Quartz Block"): "Quartz Wall",
     ("**Base Stairs**", "Deepslate"):    "Deepslate Stairs",
