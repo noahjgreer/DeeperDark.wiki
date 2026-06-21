@@ -613,12 +613,22 @@ def rewrite_markdown(path: Path) -> None:
         new_cells = cells[:2]
 
         if first_table_row:
-            # Column-header row: plain text names so GitHub is forced to give
-            # each column a real minimum width, making the table scrollable.
+            # Column-header row: image on top + text label below.
+            # The image forces every column to be at least TABLE_IMG_WIDTH px
+            # wide, so GitHub's max-width CSS can't compress data-row images
+            # below that size and all icons render at a consistent scale.
             for cell in cells[2:]:
                 stripped = cell.strip()
                 name = _strip_image_markup(stripped) if stripped else ""
-                new_cells.append(f" {name} " if name else cell)
+                entry = DISPLAY_MAP.get(name) if name else None
+                if entry:
+                    ns, block, _ = entry
+                    rel = f"generated-assets/block-renders/{ns}-{block}.png"
+                    content = (f'<img src="{rel}" alt="{name}"'
+                               f' width="{TABLE_IMG_WIDTH}"><br>{name}')
+                    new_cells.append(f" {content} ")
+                else:
+                    new_cells.append(f" {name} " if name else cell)
             first_table_row = False
         else:
             # Data rows: replace with image links
