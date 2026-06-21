@@ -567,6 +567,7 @@ BLOCKS: list[tuple[str, str, str]] = [
     ("Deepslate Tile Wall",                "deepslate_tile_wall",                "minecraft"),
     ("Cracked Deepslate Tiles",            "cracked_deepslate_tiles",            "minecraft"),
     # ── DeeperDark additions ─────────────────────────────────────────────────
+    ("Chiseled Stone",                     "chiseled_stone",                     "deeperdark"),
     ("Stone Brick Pillar",                 "stone_brick_pillar",                 "deeperdark"),
     ("Deepslate Brick Pillar",             "deepslate_brick_pillar",             "deeperdark"),
     ("Sandstone Pillar",                   "sandstone_pillar",                   "deeperdark"),
@@ -604,6 +605,7 @@ for _display, _block, _ns in BLOCKS:
 # Add new entries here whenever a block is added to BLOCKS that belongs in an
 # existing row/column but the cell has no content yet.
 CELL_MAP: dict[tuple[str, str], str] = {
+    ("**Base Chiseled**", "Stone"):      "Chiseled Stone",
     ("**Base Wall**",   "Stone"):        "Stone Wall",
     ("**Base Wall**",   "Quartz Block"): "Quartz Wall",
     ("**Base Stairs**", "Deepslate"):    "Deepslate Stairs",
