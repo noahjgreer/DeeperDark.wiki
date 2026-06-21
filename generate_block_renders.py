@@ -598,6 +598,28 @@ for _display, _block, _ns in BLOCKS:
 # Markdown rewriting
 # ---------------------------------------------------------------------------
 
+# Maps (stripped_row_label, stripped_col_header) → display_name for cells that
+# should be populated but are currently empty in the wiki table.
+# Add new entries here whenever a block is added to BLOCKS that belongs in an
+# existing row/column but the cell has no content yet.
+CELL_MAP: dict[tuple[str, str], str] = {
+    ("**Base Wall**",   "Stone"):        "Stone Wall",
+    ("**Base Wall**",   "Quartz Block"): "Quartz Wall",
+    ("**Base Stairs**", "Deepslate"):    "Deepslate Stairs",
+    ("**Base Slab**",   "Deepslate"):    "Deepslate Slab",
+    ("**Base Wall**",   "Deepslate"):    "Deepslate Wall",
+    ("**Base Stairs**", "End Stone"):    "End Stone Stairs",
+    ("**Base Slab**",   "End Stone"):    "End Stone Slab",
+    ("**Base Wall**",   "End Stone"):    "End Stone Wall",
+    ("**Base Wall**",   "Purpur Block"): "Purpur Wall",
+    ("**Base Stairs**", "Basalt"):       "Basalt Stairs",
+    ("**Base Slab**",   "Basalt"):       "Basalt Slab",
+    ("**Base Wall**",   "Basalt"):       "Basalt Wall",
+    ("**Base Stairs**", "Resin"):        "Resin Stairs",
+    ("**Base Slab**",   "Resin"):        "Resin Slab",
+    ("**Base Wall**",   "Resin"):        "Resin Wall",
+}
+
 _ITALIC_RE      = re.compile(r"^\*([^*].+?[^*])\*$")
 _BOLD_ITALIC_RE = re.compile(r"^\*\*\*(.+?)\*\*\*$")
 _MD_IMG_RE      = re.compile(r"^!\[([^\]]*)\]\([^)]*\)$")
@@ -656,6 +678,7 @@ def rewrite_markdown(path: Path) -> None:
     lines = path.read_text(encoding="utf-8").splitlines()
     out: list[str] = []
     first_table_row = True  # the first |…| row is the column-header row
+    col_headers: list[str] = []  # column header names, populated from header row
 
     for line in lines:
         if not line.startswith("|") or re.fullmatch(r"\|[-| ]+\|", line.strip()):
@@ -668,17 +691,29 @@ def rewrite_markdown(path: Path) -> None:
         new_cells = cells[:2]
 
         if first_table_row:
-            # Column-header row: plain text only.
+            # Column-header row: capture headers and output plain text.
             for cell in cells[2:]:
                 stripped = cell.strip()
                 name = _strip_image_markup(stripped) if stripped else ""
+                col_headers.append(name)
                 new_cells.append(f" {name} " if name else cell)
             first_table_row = False
         else:
-            # Data rows: replace with image links
-            for cell in cells[2:]:
+            # Data rows: fill empty cells from CELL_MAP, then convert to images.
+            row_label = cells[1].strip()
+            for i, cell in enumerate(cells[2:]):
+                raw = cell.strip()
+                # Try to fill an empty cell using CELL_MAP.
+                if not raw and i < len(col_headers):
+                    col_h = col_headers[i]
+                    display_name = CELL_MAP.get((row_label, col_h))
+                    if display_name:
+                        entry = DISPLAY_MAP.get(display_name)
+                        if entry:
+                            wrapper = "***" if entry[0] == "deeperdark" else ""
+                            raw = f"{wrapper}{display_name}{wrapper}"
                 new_cells.append(
-                    transform_cell(cell.strip()).join([" ", " "]) if cell.strip() else cell
+                    transform_cell(raw).join([" ", " "]) if raw else cell
                 )
 
         out.append("|".join(new_cells))
