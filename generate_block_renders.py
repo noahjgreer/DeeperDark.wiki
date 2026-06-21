@@ -570,6 +570,22 @@ BLOCKS: list[tuple[str, str, str]] = [
     ("Stone Brick Pillar",                 "stone_brick_pillar",                 "deeperdark"),
     ("Deepslate Brick Pillar",             "deepslate_brick_pillar",             "deeperdark"),
     ("Sandstone Pillar",                   "sandstone_pillar",                   "deeperdark"),
+    # ── DeeperDark parity blocks ─────────────────────────────────────────────
+    ("Stone Wall",                         "stone_wall",                         "deeperdark"),
+    ("Quartz Wall",                        "quartz_wall",                        "deeperdark"),
+    ("Deepslate Stairs",                   "deepslate_stairs",                   "deeperdark"),
+    ("Deepslate Slab",                     "deepslate_slab",                     "deeperdark"),
+    ("Deepslate Wall",                     "deepslate_wall",                     "deeperdark"),
+    ("End Stone Stairs",                   "end_stone_stairs",                   "deeperdark"),
+    ("End Stone Slab",                     "end_stone_slab",                     "deeperdark"),
+    ("End Stone Wall",                     "end_stone_wall",                     "deeperdark"),
+    ("Purpur Wall",                        "purpur_wall",                        "deeperdark"),
+    ("Basalt Stairs",                      "basalt_stairs",                      "deeperdark"),
+    ("Basalt Slab",                        "basalt_slab",                        "deeperdark"),
+    ("Basalt Wall",                        "basalt_wall",                        "deeperdark"),
+    ("Resin Stairs",                       "resin_stairs",                       "deeperdark"),
+    ("Resin Slab",                         "resin_slab",                         "deeperdark"),
+    ("Resin Wall",                         "resin_wall",                         "deeperdark"),
 ]
 
 # Build display-name → (namespace, block_name, image_path) lookup
