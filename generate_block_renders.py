@@ -600,6 +600,7 @@ def transform_cell(raw: str) -> str:
 def rewrite_markdown(path: Path) -> None:
     lines = path.read_text(encoding="utf-8").splitlines()
     out: list[str] = []
+    first_table_row = True  # the first |…| row is the column-header row
 
     for line in lines:
         if not line.startswith("|") or re.fullmatch(r"\|[-| ]+\|", line.strip()):
@@ -607,11 +608,25 @@ def rewrite_markdown(path: Path) -> None:
             continue
 
         cells = line.split("|")
+        # cells[0] is always empty (before the leading |)
+        # cells[1] is the row-label column – leave it unchanged
         new_cells = cells[:2]
-        for cell in cells[2:]:
-            new_cells.append(
-                transform_cell(cell.strip()).join([" ", " "]) if cell.strip() else cell
-            )
+
+        if first_table_row:
+            # Column-header row: plain text names so GitHub is forced to give
+            # each column a real minimum width, making the table scrollable.
+            for cell in cells[2:]:
+                stripped = cell.strip()
+                name = _strip_image_markup(stripped) if stripped else ""
+                new_cells.append(f" {name} " if name else cell)
+            first_table_row = False
+        else:
+            # Data rows: replace with image links
+            for cell in cells[2:]:
+                new_cells.append(
+                    transform_cell(cell.strip()).join([" ", " "]) if cell.strip() else cell
+                )
+
         out.append("|".join(new_cells))
 
     path.write_text("\n".join(out) + "\n", encoding="utf-8")
