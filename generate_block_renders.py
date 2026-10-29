@@ -26,6 +26,8 @@ DD_TEXTURES = Path("src/main/resources/assets/deeperdark/textures/block")
 DD_MODELS   = Path("src/main/resources/assets/deeperdark/models/block")
 OUTPUT_DIR  = Path(".wiki/generated-assets/block-renders")
 WIKI_FILE   = Path(".wiki/Building Blocks Parity.md")
+MC_LANG     = Path("ref-decompiled/Minecraft/26.1.2/assets/assets/minecraft/lang/en_us.json")
+DD_LANG     = Path("src/main/resources/assets/deeperdark/lang/en_us.json")
 
 # ---------------------------------------------------------------------------
 # Isometric render geometry
@@ -590,7 +592,49 @@ BLOCKS: list[tuple[str, str, str]] = [
     ("Resin Stairs",                       "resin_stairs",                       "deeperdark"),
     ("Resin Slab",                         "resin_slab",                         "deeperdark"),
     ("Resin Wall",                         "resin_wall",                         "deeperdark"),
+    ("Smooth Stone Stairs",                "smooth_stone_stairs",                "deeperdark"),
+    ("Smooth Stone Wall",                  "smooth_stone_wall",                  "deeperdark"),
+    ("Cobblestone Bricks",                 "cobblestone_bricks",                 "deeperdark"),
+    ("Cobblestone Brick Stairs",           "cobblestone_brick_stairs",           "deeperdark"),
+    ("Cobblestone Brick Slab",             "cobblestone_brick_slab",             "deeperdark"),
+    ("Cobblestone Brick Wall",             "cobblestone_brick_wall",             "deeperdark"),
 ]
+
+# ── Wood table: (wood, bark, log); bamboo has no separate bark block ────────
+WOODS = [
+    ("oak", "oak_wood", "oak_log"), ("spruce", "spruce_wood", "spruce_log"),
+    ("birch", "birch_wood", "birch_log"), ("jungle", "jungle_wood", "jungle_log"),
+    ("acacia", "acacia_wood", "acacia_log"), ("dark_oak", "dark_oak_wood", "dark_oak_log"),
+    ("mangrove", "mangrove_wood", "mangrove_log"), ("cherry", "cherry_wood", "cherry_log"),
+    ("pale_oak", "pale_oak_wood", "pale_oak_log"), ("bamboo", "bamboo_block", "bamboo_block"),
+    ("crimson", "crimson_hyphae", "crimson_stem"), ("warped", "warped_hyphae", "warped_stem"),
+]
+# (row label, block id pattern, namespace)
+WOOD_ROWS = [
+    ("**Log**",                "{log}",                  "minecraft"),
+    ("**Wood**",               "{bark}",                 "minecraft"),
+    ("**Stripped Log**",       "stripped_{log}",         "minecraft"),
+    ("**Stripped Wood**",      "stripped_{bark}",        "minecraft"),
+    ("**Planks**",             "{wood}_planks",          "minecraft"),
+    ("**Stairs**",             "{wood}_stairs",          "minecraft"),
+    ("**Slab**",               "{wood}_slab",            "minecraft"),
+    ("**Plank Wall**",         "{wood}_wall",            "deeperdark"),
+    ("**Log Wall**",           "{bark}_wall",            "deeperdark"),
+    ("**Stripped Log Wall**",  "stripped_{bark}_wall",   "deeperdark"),
+    ("**End Grain**",          "{wood}_end_grain",       "deeperdark"),
+    ("**Stripped End Grain**", "stripped_{wood}_end_grain", "deeperdark"),
+]
+_LANG = {"minecraft": json.loads(MC_LANG.read_text(encoding="utf-8")),
+         "deeperdark": json.loads(DD_LANG.read_text(encoding="utf-8"))}
+WOOD_CELLS: dict[tuple[str, str], str] = {}
+for _wood, _bark, _log in WOODS:
+    for _row, _pattern, _ns in WOOD_ROWS:
+        if _bark == _log and "{bark}" in _pattern and _ns == "minecraft":
+            continue
+        _block = _pattern.format(wood=_wood, bark=_bark, log=_log)
+        _display = _LANG[_ns][f"block.{_ns}.{_block}"]
+        BLOCKS.append((_display, _block, _ns))
+        WOOD_CELLS[(_row, _wood.replace("_", " ").title())] = _display
 
 # Build display-name → (namespace, block_name, image_path) lookup
 DISPLAY_MAP: dict[str, tuple[str, str, Path]] = {}
@@ -625,6 +669,13 @@ CELL_MAP: dict[tuple[str, str], str] = {
     ("**Base Stairs**", "Resin"):        "Resin Stairs",
     ("**Base Slab**",   "Resin"):        "Resin Slab",
     ("**Base Wall**",   "Resin"):        "Resin Wall",
+    ("**Smooth Stairs**", "Stone"):      "Smooth Stone Stairs",
+    ("**Smooth Wall**",   "Stone"):      "Smooth Stone Wall",
+    ("**Bricks Variant**", "Cobblestone"): "Cobblestone Bricks",
+    ("**Brick Stairs**",   "Cobblestone"): "Cobblestone Brick Stairs",
+    ("**Brick Slab**",     "Cobblestone"): "Cobblestone Brick Slab",
+    ("**Brick Wall**",     "Cobblestone"): "Cobblestone Brick Wall",
+    **WOOD_CELLS,
 }
 
 _ITALIC_RE      = re.compile(r"^\*([^*].+?[^*])\*$")
@@ -688,6 +739,9 @@ def rewrite_markdown(path: Path) -> None:
     col_headers: list[str] = []  # column header names, populated from header row
 
     for line in lines:
+        if not line.startswith("|"):
+            first_table_row = True
+            col_headers = []
         if not line.startswith("|") or re.fullmatch(r"\|[-| ]+\|", line.strip()):
             out.append(line)
             continue
